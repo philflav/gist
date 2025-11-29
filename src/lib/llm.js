@@ -1,10 +1,16 @@
 export async function summarizeText(text, maxWords = 500) {
-    // Default to the Docker Model Runner endpoint
-    const LLM_API_URL = process.env.LLM_API_URL || 'http://127.0.0.1:12434/engines/llama.cpp/v1/chat/completions';
-    const MODEL = 'ai/gemma3:latest';
+    // Default to Groq Cloud endpoint
+    const LLM_API_URL = process.env.LLM_API_URL || 'https://api.groq.com/openai/v1/chat/completions';
+    // Use Llama 3.1 8B Instant model on Groq
+    const MODEL = process.env.LLM_MODEL || 'llama-3.1-8b-instant';
+    const API_KEY = process.env.GROQ_API_KEY;
+
+    if (!API_KEY && LLM_API_URL.includes('groq.com')) {
+        return 'Error: Missing GROQ_API_KEY environment variable. Please add it to your .env file.';
+    }
 
     // Determine if we should use Ollama format or OpenAI format
-    // Ollama uses /api/generate or /api/chat. Docker Model Runner uses /v1/chat/completions (OpenAI format).
+    // Groq uses OpenAI format.
     const isOllama = LLM_API_URL.includes('/api/generate') || LLM_API_URL.includes('/api/chat');
 
     const promptText = `Summarize the following text in ${maxWords} words or less:\n\n${text}`;
@@ -24,11 +30,17 @@ export async function summarizeText(text, maxWords = 500) {
         };
 
     try {
+        const headers = {
+            'Content-Type': 'application/json',
+        };
+
+        if (API_KEY) {
+            headers['Authorization'] = `Bearer ${API_KEY}`;
+        }
+
         const response = await fetch(LLM_API_URL, {
             method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
+            headers: headers,
             body: JSON.stringify(payload),
         });
 
