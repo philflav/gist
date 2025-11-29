@@ -5,7 +5,6 @@ import { recommendedFeeds } from '../lib/recommendedFeeds';
 
 export default function Sidebar({ feeds, onAddFeed, onRemoveFeed }) {
     const [url, setUrl] = useState('');
-    const [showRecommended, setShowRecommended] = useState(false);
 
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -37,8 +36,39 @@ export default function Sidebar({ feeds, onAddFeed, onRemoveFeed }) {
             gap: '1.5rem',
             overflowY: 'auto'
         }}>
+            {/* Recommended Feeds - Always visible at top */}
             <div>
-                <h2 style={{ fontSize: '1.1rem', fontWeight: 'bold', marginBottom: '1rem' }}>Subscriptions</h2>
+                <h2 style={{ fontSize: '1.1rem', fontWeight: 'bold', marginBottom: '1rem' }}>Recommended Feeds</h2>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                    {recommendedFeeds.map((category) => (
+                        <div key={category.category}>
+                            <h4 style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginBottom: '0.5rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                                {category.category}
+                            </h4>
+                            <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+                                {category.items.map((item) => (
+                                    <li key={item.url} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.9rem' }}>
+                                        <input
+                                            type="checkbox"
+                                            id={`rec-${item.url}`}
+                                            checked={isSubscribed(item.url)}
+                                            onChange={() => handleToggleFeed(item.url)}
+                                            style={{ cursor: 'pointer' }}
+                                        />
+                                        <label htmlFor={`rec-${item.url}`} style={{ cursor: 'pointer', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                            {item.title}
+                                        </label>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))}
+                </div>
+            </div>
+
+            {/* My NewsFeeds - Below Recommended Feeds */}
+            <div style={{ borderTop: '1px solid var(--border)', paddingTop: '1rem' }}>
+                <h2 style={{ fontSize: '1.1rem', fontWeight: 'bold', marginBottom: '1rem' }}>My NewsFeeds</h2>
                 <form onSubmit={handleSubmit} style={{ display: 'flex', gap: '0.5rem', marginBottom: '1rem' }}>
                     <input
                         type="url"
@@ -92,60 +122,13 @@ export default function Sidebar({ feeds, onAddFeed, onRemoveFeed }) {
                     ))}
                     {feeds.length === 0 && (
                         <li style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', fontStyle: 'italic' }}>
-                            No subscriptions yet.
+                            No feeds yet.
                         </li>
                     )}
                 </ul>
             </div>
 
-            <div style={{ borderTop: '1px solid var(--border)', paddingTop: '1rem' }}>
-                <button
-                    onClick={() => setShowRecommended(!showRecommended)}
-                    style={{
-                        background: 'none',
-                        border: 'none',
-                        color: 'var(--accent)',
-                        cursor: 'pointer',
-                        fontWeight: 'bold',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '0.5rem',
-                        width: '100%'
-                    }}
-                >
-                    {showRecommended ? '▼' : '▶'} Recommended Feeds
-                </button>
-
-                {showRecommended && (
-                    <div style={{ marginTop: '1rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                        {recommendedFeeds.map((category) => (
-                            <div key={category.category}>
-                                <h4 style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginBottom: '0.5rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                                    {category.category}
-                                </h4>
-                                <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
-                                    {category.items.map((item) => (
-                                        <li key={item.url} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.9rem' }}>
-                                            <input
-                                                type="checkbox"
-                                                id={`rec-${item.url}`}
-                                                checked={isSubscribed(item.url)}
-                                                onChange={() => handleToggleFeed(item.url)}
-                                                style={{ cursor: 'pointer' }}
-                                            />
-                                            <label htmlFor={`rec-${item.url}`} style={{ cursor: 'pointer', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                                                {item.title}
-                                            </label>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                        ))}
-                    </div>
-                )}
-            </div>
-
-            <div style={{ marginTop: 'auto', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
+            <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
                 <p>Gist v1.0</p>
             </div>
         </aside>

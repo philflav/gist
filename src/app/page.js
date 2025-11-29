@@ -56,7 +56,11 @@ export default function Home() {
     const handleAddFeed = async (url) => {
         if (feeds.some(f => f.url === url)) return;
 
-        const newFeeds = [...feeds, { url, title: 'Loading...' }];
+        // Fetch feed data to get the actual title
+        const data = await getFeed(url);
+        const feedTitle = data?.title || url;
+
+        const newFeeds = [...feeds, { url, title: feedTitle }];
         setFeeds(newFeeds);
         localStorage.setItem('feeds', JSON.stringify(newFeeds));
 

@@ -35,6 +35,7 @@ export const recommendedFeeds = [
             { title: 'NASA Breaking News', url: 'https://www.nasa.gov/rss/dyn/breaking_news.rss' },
             { title: 'Reddit Front Page', url: 'https://www.reddit.com/.rss' },
             { title: 'Lobsters', url: 'https://lobste.rs/rss' },
+            { title: 'Joe Rogan', url: 'https://feeds.megaphone.fm/GLT1412515089' },
         ]
     },
-];
+]

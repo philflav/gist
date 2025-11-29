@@ -55,26 +55,97 @@ export default function FeedCard({ item, feedTitle }) {
                 </div>
             )}
 
-            <div style={{ marginTop: 'auto', display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+            <div style={{ marginTop: 'auto', display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
                 {!summary && (
-                    <>
+                    <div style={{
+                        display: 'inline-flex',
+                        backgroundColor: 'var(--bg-secondary)',
+                        borderRadius: '0.5rem',
+                        padding: '0.25rem',
+                        gap: '0.25rem'
+                    }}>
                         <button
-                            onClick={() => handleSummarize(100)}
+                            onClick={() => handleSummarize(50)}
                             disabled={loading}
-                            className="btn btn-primary"
-                            style={{ fontSize: '0.8rem', padding: '0.4rem 0.8rem' }}
+                            style={{
+                                padding: '0.4rem 0.8rem',
+                                fontSize: '0.8rem',
+                                border: 'none',
+                                borderRadius: '0.375rem',
+                                backgroundColor: 'transparent',
+                                color: 'var(--text-primary)',
+                                cursor: loading ? 'default' : 'pointer',
+                                fontWeight: '500',
+                                transition: 'all 0.2s'
+                            }}
+                            onMouseEnter={(e) => {
+                                if (!loading) {
+                                    e.target.style.backgroundColor = 'var(--accent)';
+                                    e.target.style.color = 'white';
+                                }
+                            }}
+                            onMouseLeave={(e) => {
+                                e.target.style.backgroundColor = 'transparent';
+                                e.target.style.color = 'var(--text-primary)';
+                            }}
                         >
-                            {loading ? '...' : '✨ Short (100w)'}
+                            {loading ? '...' : '✨ Brief'}
                         </button>
                         <button
-                            onClick={() => handleSummarize(400)}
+                            onClick={() => handleSummarize(150)}
                             disabled={loading}
-                            className="btn btn-primary"
-                            style={{ fontSize: '0.8rem', padding: '0.4rem 0.8rem', opacity: 0.9 }}
+                            style={{
+                                padding: '0.4rem 0.8rem',
+                                fontSize: '0.8rem',
+                                border: 'none',
+                                borderRadius: '0.375rem',
+                                backgroundColor: 'transparent',
+                                color: 'var(--text-primary)',
+                                cursor: loading ? 'default' : 'pointer',
+                                fontWeight: '500',
+                                transition: 'all 0.2s'
+                            }}
+                            onMouseEnter={(e) => {
+                                if (!loading) {
+                                    e.target.style.backgroundColor = 'var(--accent)';
+                                    e.target.style.color = 'white';
+                                }
+                            }}
+                            onMouseLeave={(e) => {
+                                e.target.style.backgroundColor = 'transparent';
+                                e.target.style.color = 'var(--text-primary)';
+                            }}
                         >
-                            {loading ? '...' : '✨ Long (400w)'}
+                            {loading ? '...' : '✨ Standard'}
                         </button>
-                    </>
+                        <button
+                            onClick={() => handleSummarize(300)}
+                            disabled={loading}
+                            style={{
+                                padding: '0.4rem 0.8rem',
+                                fontSize: '0.8rem',
+                                border: 'none',
+                                borderRadius: '0.375rem',
+                                backgroundColor: 'transparent',
+                                color: 'var(--text-primary)',
+                                cursor: loading ? 'default' : 'pointer',
+                                fontWeight: '500',
+                                transition: 'all 0.2s'
+                            }}
+                            onMouseEnter={(e) => {
+                                if (!loading) {
+                                    e.target.style.backgroundColor = 'var(--accent)';
+                                    e.target.style.color = 'white';
+                                }
+                            }}
+                            onMouseLeave={(e) => {
+                                e.target.style.backgroundColor = 'transparent';
+                                e.target.style.color = 'var(--text-primary)';
+                            }}
+                        >
+                            {loading ? '...' : '✨ Detailed'}
+                        </button>
+                    </div>
                 )}
                 {summary && (
                     <button disabled className="btn btn-ghost" style={{ fontSize: '0.8rem', cursor: 'default' }}>
@@ -86,9 +157,16 @@ export default function FeedCard({ item, feedTitle }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn btn-ghost"
-                    style={{ fontSize: '0.8rem', marginLeft: 'auto' }}
+                    style={{
+                        fontSize: '0.8rem',
+                        marginLeft: 'auto',
+                        textDecoration: 'none',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        pointerEvents: 'auto'
+                    }}
                 >
-                    Read Article &rarr;
+                    Open Full Article &rarr;
                 </a>
             </div>
         </div>
